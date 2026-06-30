@@ -1,0 +1,506 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Variables & Presets */
+@layer base {
+  html {
+    scroll-behavior: auto !important; /* Managed by Lenis */
+    background-image: url('/assets/screen.png');
+    background-color: #080808;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #F0EDE6;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  body {
+    overflow-x: hidden;
+    background-image: url('/assets/screen.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: transparent;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Custom selection highlight */
+  ::selection {
+    background-color: #C9A84C;
+    color: #080808;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9A84C;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E8B84B;
+}
+
+/* Lenis scroll classes */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom interactive classes */
+.glass-panel {
+  background: rgba(17, 17, 17, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-glow {
+  background: rgba(17, 17, 17, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  box-shadow: 0 0 30px rgba(201, 168, 76, 0.05);
+}
+
+/* Text Masking gradient */
+.text-mask-reveal {
+  background: linear-gradient(90deg, #F0EDE6 0%, #888580 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Rocket Launch keyframes for submit button */
+@keyframes rocket-launch {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  30% { transform: translateY(15px) scaleY(0.85); }
+  100% { transform: translateY(-500px) scale(0.2); opacity: 0; }
+}
+
+.rocket-animate {
+  animation: rocket-launch 0.9s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards;
+}
+
+/* Particle preloader style */
+#preloader-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ============================================
+   RAM EDITZ — CINEMATIC BACKGROUND SYSTEM
+   Film grain + glow blobs + grid + particles + cursor glow
+   ============================================ */
+
+:root {
+  --bg-black: #080808;
+  --gold: #C9A84C;
+  --amber: #E8B84B;
+  --off-white: #F0EDE6;
+  --muted: #888580;
+  --card-bg: #111111;
+}
+
+/* ============================================
+   1. FILM GRAIN OVERLAY (global, always on)
+   ============================================ */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+}
+
+.grain-overlay svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================
+   2. GOLD GLOW BLOBS (drifting, behind content)
+   ============================================ */
+.glow-blob-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.18;
+}
+
+.glow-blob.blob-a {
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+  top: -10%;
+  left: -8%;
+  animation: drift-a 22s ease-in-out infinite;
+}
+
+.glow-blob.blob-b {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, var(--amber) 0%, transparent 70%);
+  bottom: -10%;
+  right: -5%;
+  animation: drift-b 26s ease-in-out infinite;
+}
+
+.glow-blob.blob-c {
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+  top: 40%;
+  left: 50%;
+  opacity: 0.10;
+  animation: drift-c 30s ease-in-out infinite;
+}
+
+@keyframes drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(60px, 40px) scale(1.1); }
+  66% { transform: translate(-30px, 70px) scale(0.95); }
+}
+
+@keyframes drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-50px, -30px) scale(1.05); }
+  66% { transform: translate(20px, -60px) scale(0.9); }
+}
+
+@keyframes drift-c {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-60%, -40%) scale(1.2); }
+}
+
+/* ============================================
+   3. EDITORIAL GRID LINES (subtle, themed sections)
+   ============================================ */
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(201, 168, 76, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 168, 76, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 75%);
+}
+
+/* ============================================
+   4. FLOATING GOLD PARTICLES
+   ============================================ */
+.particle-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  bottom: -10px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 6px rgba(201, 168, 76, 0.8);
+  opacity: 0;
+  animation: particle-rise linear infinite;
+}
+
+@keyframes particle-rise {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(var(--drift, 30px));
+    opacity: 0;
+  }
+}
+
+/* ============================================
+   5. CURSOR-REACTIVE GLOW (hero section only)
+   ============================================ */
+.cursor-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.10) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  will-change: transform;
+}
+
+.cursor-glow.active {
+  opacity: 1;
+}
+
+/* ============================================
+   6. HERO EYEBROW KICKER
+   ============================================ */
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(201, 168, 76, 0.8);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* ============================================
+   7. LIVE TIMECODE STRIP
+   ============================================ */
+.hero-timecode {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 60px;
+  font-family: 'Barlow Condensed', monospace;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  opacity: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.tc-dot {
+  color: #E8003D;
+  font-size: 10px;
+  animation: blink-rec 1.2s ease-in-out infinite;
+}
+
+@keyframes blink-rec {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.tc-label {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.tc-time {
+  color: var(--off-white);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================
+   8. SCATTERED ORBIT DOTS & RINGS
+   ============================================ */
+.hero-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orbit-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(201, 168, 76, 0.7);
+  opacity: 0.6;
+}
+
+.dot-1 { top: 38%; left: 8%;  animation: float-y 6s ease-in-out infinite; }
+.dot-2 { top: 62%; left: 28%; animation: float-y 7s ease-in-out infinite 1s; }
+.dot-3 { top: 18%; left: 45%; animation: float-y 5s ease-in-out infinite 2s; }
+
+.orbit-ring {
+  position: absolute;
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  border-radius: 50%;
+}
+
+.ring-2 { width: 60px; height: 60px; top: 55%; left: 15%; transform: rotate(20deg); animation: float-y 8s ease-in-out infinite; }
+.ring-3 { width: 30px; height: 30px; top: 25%; left: 38%; animation: float-y 9s ease-in-out infinite 1.5s; }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+/* ============================================
+   9. SCROLL INDICATOR (bottom-left)
+   ============================================ */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 2;
+  opacity: 0;
+}
+
+.scroll-indicator span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--gold);
+  animation: scroll-line-move 2s ease-in-out infinite;
+}
+
+@keyframes scroll-line-move {
+  0% { top: -100%; }
+  100% { top: 100%; }
+}
+
+/* ============================================
+   RESPONSIVE — hide heavy decor on small screens
+   ============================================ */
+@media (max-width: 768px) {
+  .hero-decor,
+  .cursor-glow,
+  .particle-field {
+    display: none;
+  }
+
+  .glow-blob {
+    filter: blur(60px);
+    opacity: 0.12;
+  }
+
+  .glow-blob.blob-a { width: 280px; height: 280px; }
+  .glow-blob.blob-b { width: 220px; height: 220px; }
+  .glow-blob.blob-c { display: none; }
+
+  .hero-timecode {
+    margin-top: 30px;
+  }
+
+  .scroll-indicator {
+    display: none;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .glow-blob,
+  .particle,
+  .orbit-dot,
+  .orbit-ring,
+  .kicker-dot,
+  .tc-dot,
+  .scroll-line::after {
+    animation: none !important;
+  }
+}
+
+/* Page Change Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Slow horizontal marquee animation */
+@keyframes marquee-horizontal {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-horizontal 30s linear infinite;
+}
